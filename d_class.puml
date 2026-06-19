@@ -1,0 +1,61 @@
+@startuml bank
+
+
+class Client {
+  - id : String
+  - nom : String
+  - prenom : String
+  - email : String
+  --
+  + getComptes() : List~CompteBancaire
+}
+
+class CompteBancaire {
+  - numero : String
+  - solde : Double
+  - dateOuverture : Date
+  --
+  + getSolde() : Double
+  + getOperations() : List~Operation~
+}
+
+
+abstract class Operation {
+  - id : String
+  - montant : Double
+  - date : Date
+  --
+  + {abstract} executer() : void
+}
+
+
+class Depot {
+  - source : String
+  --
+  + executer() : void
+}
+
+class Retrait {
+ 
+  --
+  + executer() : void
+}
+
+class Virement {
+  compteSource : CompteBancaire
+  compteDestinataire : CompteBancaire
+  --
+  + executer() : void
+}
+
+
+Client "1" --> "1..*" CompteBancaire : possède
+
+CompteBancaire "1" --> "0..*" Operation : possède
+
+Operation <|-- Depot
+Operation <|-- Retrait
+Operation <|-- Virement
+
+
+@enduml
